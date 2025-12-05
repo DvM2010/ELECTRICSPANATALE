@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Auguri Electric SPA</title>
+<style>
+    body {
+        font-family: 'Arial', sans-serif;
+        background: linear-gradient(to bottom, #1a472a, #2c3e50); /* Sfondo Verde/Notte */
+        margin: 0;
+        padding: 20px;
+        text-align: center;
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        overflow: hidden;
+        color: white;
+    }
+    
+    .logo { 
+        font-size: 32px; font-weight: 900; color: #fff; 
+        text-transform: uppercase; margin-bottom: 30px; z-index: 10;
+        text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+    }
+    .logo span { color: #e74c3c; }
+
+    /* La "Carta" del Biscotto */
+    .card {
+        background: rgba(255, 255, 255, 0.95);
+        color: #333;
+        padding: 40px 30px;
+        border-radius: 20px;
+        box-shadow: 0 15px 35px rgba(0,0,0,0.4);
+        max-width: 90%;
+        width: 450px;
+        position: relative;
+        z-index: 10;
+        border-top: 5px solid #c0392b;
+        border-bottom: 5px solid #27ae60;
+    }
+
+    .number-badge {
+        background: #c0392b; color: white; padding: 8px 20px; border-radius: 30px;
+        font-weight: bold; font-size: 18px; position: absolute; top: -20px; left: 50%;
+        transform: translateX(-50%); box-shadow: 0 5px 10px rgba(0,0,0,0.2);
+    }
+
+    h1 {
+        font-size: 26px; line-height: 1.4; margin: 30px 0; font-weight: bold; color: #000;
+    }
+
+    .footer { margin-top: 30px; color: #666; font-size: 16px; font-weight: bold; }
+    .footer span { color: #c0392b; }
+
+    /* Neve CSS */
+    .snowflake { color: #fff; font-size: 1.2em; position: fixed; top: -10%; z-index: 1; animation: fall linear infinite; }
+    @keyframes fall { to { top: 100%; } }
+</style>
+</head>
+<body>
+    <div class="snowflake" style="left:10%; animation-duration:10s; animation-delay:1s">❄</div>
+    <div class="snowflake" style="left:30%; animation-duration:12s; animation-delay:6s">❅</div>
+    <div class="snowflake" style="left:50%; animation-duration:8s; animation-delay:2s">❆</div>
+    <div class="snowflake" style="left:70%; animation-duration:15s; animation-delay:4s">❄</div>
+    <div class="snowflake" style="left:90%; animation-duration:9s; animation-delay:3s">❅</div>
+
+    <div class="logo">ELECTRIC <span>SPA</span></div>
+    <div class="card">
+        <div class="number-badge" id="num-display">Biglietto #</div>
+        <h1 id="fortune-text">Caricamento la tua fortuna...</h1>
+        <div class="footer">🎄 Buone Feste da <span>Electric SPA</span>! 🎄</div>
+    </div>
+
+<script>
+    // LE 120 FRASI DEL DESTINO
+    const frasi = [
+        "Il successo non è la chiave della felicità. La felicità è la chiave del successo.",
+        "Non aspettare che il vento gonfi le vele della tua fortuna. Soffiaci dentro tu.",
+        "Un viaggio di mille miglia inizia con un solo passo. Fallo oggi.",
+        "Le stelle dicono che un incontro inaspettato porterà gioia nel tuo 2025.",
+        "La tua creatività risolverà un problema che sembrava impossibile.",
+        "Non temere di rinunciare al bene per inseguire il meglio.",
+        "Una vecchia amicizia tornerà a fiorire come una stella di Natale.",
+        "La fortuna aiuta gli audaci. Osa chiedere ciò che desideri veramente.",
+        "Presto riceverai una notizia che ti farà sorridere per tutto il giorno.",
+        "Il tuo numero fortunato è nascosto nella data di oggi. Giocalo.",
+        "La pazienza è amara, ma il suo frutto è dolcissimo. Resisti ancora un po'.",
+        "Qualcuno ti ammira da lontano. Apri gli occhi e guarda bene.",
+        "Un investimento fatto con il cuore porterà grandi ricchezze.",
+        "Non guardare l'orologio; fai quello che fa lui. Continua ad andare avanti.",
+        "La tua energia positiva sta per attrarre una grande opportunità lavorativa.",
+        "Sii gentile con chi incontri oggi; potrebbe essere la chiave del tuo domani.",
+        "Un sogno che hai fatto di recente contiene un messaggio importante.",
+        "La felicità è reale solo se condivisa. Chiama chi ami stasera.",
+        "Il destino mescola le carte, ma sei tu che devi giocarle. Gioca bene.",
+        "Una porta chiusa è solo un invito a cercare una finestra aperta.",
+        "Il 2025 sarà l'anno in cui raccoglierai tutto ciò che hai seminato.",
+        "Non cercare la logica ovunque, a volte la magia accade e basta.",
+        "Fidati del tuo istinto, è la bussola che non sbaglia mai.",
+        "Un piccolo gesto gentile oggi tornerà indietro triplicato domani.",
+        "Lascia andare ciò che ti pesa. Per volare serve essere leggeri.",
+        "La soluzione che cerchi è più semplice di quanto immagini.",
+        "Una sorpresa scintillante ti attende sotto l'albero quest'anno.",
+        "La tua voce ha il potere di ispirare gli altri. Usala.",
+        "Non è mai troppo tardi per essere ciò che avresti potuto essere.",
+        "L'opportunità bussa piano. Ascolta attentamente.",
+        "Un guadagno inaspettato ti permetterà di toglierti uno sfizio.",
+        "La vera ricchezza non è nel portafoglio, ma nelle persone che hai accanto.",
+        "Segui la tua passione, non la pensione. Il resto arriverà.",
+        "Oggi è il giorno perfetto per iniziare quel progetto che rimandi.",
+        "La calma è la virtù dei forti. Respira e vinci.",
+        "Un mistero verrà svelato e ti porterà grande vantaggio.",
+        "La tua aura è magnetica oggi. Attrai solo cose belle.",
+        "Il cambiamento fa paura, ma è l'unica via per crescere.",
+        "Una lettera o un messaggio importante è in arrivo per te.",
+        "Sorridi allo specchio ogni mattina e la vita ti sorriderà indietro.",
+        "Non tutto ciò che luccica è oro, ma tu vali più di entrambi.",
+        "La tua determinazione è la scintilla che accenderà il successo.",
+        "Un consiglio saggio arriverà dalla persona più insospettabile.",
+        "Fai attenzione ai dettagli oggi, lì si nasconde la fortuna.",
+        "L'amore è più vicino di quanto pensi. Guarda meglio.",
+        "Una sfida si trasformerà nella tua più grande vittoria.",
+        "Sii grato per ciò che hai e riceverai ciò che ti manca.",
+        "La notte porta consiglio, ma il mattino porta l'azione.",
+        "Un viaggio, anche breve, ti rinnoverà lo spirito.",
+        "La tua salute è il tuo vero tesoro. Abbine cura.",
+        "Non rimpiangere il passato, il futuro è una pagina bianca.",
+        "La tua gentilezza è un'arma potente. Usala senza parsimonia.",
+        "Un colpo di fulmine, non necessariamente in amore, ti colpirà.",
+        "La costanza premia sempre, anche quando non sembra.",
+        "L'entusiasmo è contagioso. Diffondilo in Electric SPA!",
+        "Una vincita al gioco o nella vita è scritta nelle stelle.",
+        "Il karma è dalla tua parte. Tutto andrà per il meglio.",
+        "Respira profondo. La risposta è già dentro di te.",
+        "La tua generosità aprirà porte che sembravano blindate.",
+        "Un vecchio ricordo ti scalderà il cuore in questi giorni.",
+        "La curiosità è l'inizio dell'avventura. Sii curioso.",
+        "La perfezione non esiste, ma l'eccellenza sì. Puntaci.",
+        "Ascolta la musica, lì troverai l'ispirazione che cerchi.",
+        "Una nuova passione ti travolgerà positivamente.",
+        "Fai attenzione ai sogni di stanotte, sono premonitori.",
+        "La tua integrità è la tua forza più grande. Non svenderla.",
+        "Un viaggio d'affari si trasformerà in un piacere.",
+        "Scommetti su te stesso, è la quota più sicura.",
+        "La semplicità è la nota fondamentale di ogni vera eleganza.",
+        "Un libro che leggerai presto ti cambierà la prospettiva.",
+        "Il futuro appartiene a coloro che credono nella bellezza dei propri sogni.",
+        "Una verità nascosta verrà a galla e ti libererà.",
+        "La tua perseveranza è ammirevole e sarà ricompensata.",
+        "Un invito inaspettato ti porterà in un luogo speciale.",
+        "La fortuna premia chi ha il coraggio di osare.",
+        "Non lasciare che il dubbio oscuri la tua luce interiore.",
+        "La vita è per il 10% cosa ti accade e per il 90% come reagisci.",
+        "Hai un talento nascosto che sta per esplodere.",
+        "La fortuna è cieca, ma la sfortuna ci vede benissimo. Tu schivala!",
+        "Electric SPA vede nel tuo futuro una grande promozione.",
+        "L'ultimo numero della tombola, ma il primo nel cuore.",
+        "La magia del Natale renderà possibile l'impossibile.",
+        "Credi nei miracoli, perché oggi ne potrebbe accadere uno.",
+        "La speranza è l'ultima a morire e la prima a rinascere.",
+        "Un brindisi al tuo successo che è proprio dietro l'angolo!",
+        "La famiglia è il porto sicuro dove rifugiarsi. Tornaci.",
+        "Un amico fedele ti aiuterà a superare un ostacolo.",
+        "La tua salute di ferro ti permetterà di scalare montagne.",
+        "Un numero dispari ti porterà fortuna nelle prossime 24 ore.",
+        "Segui la scia luminosa, ti condurrà al tesoro.",
+        "Un dolce imprevisto renderà la tua giornata memorabile.",
+        "La tua stella brilla più forte delle altre stasera.",
+        "Non temere il buio, è lì che si vedono le stelle.",
+        "Un patto vantaggioso verrà siglato a breve.",
+        "Il numero 120 porta gloria a chi sa attendere!",
+        "Inizia l'anno con grinta e nessuno ti fermerà.",
+        "La neve porta pace e silenzio. Ascolta il tuo cuore.",
+        "Il calore del fuoco natalizio scioglierà ogni preoccupazione.",
+        "Un dono dal cuore vale più di mille regali costosi.",
+        "La festa è appena iniziata e tu sei l'ospite d'onore.",
+        "La tua simpatia è la chiave che apre ogni porta.",
+        "Non dire 'gatto' se non ce l'hai nel sacco. Prudenza.",
+        "Chi trova un amico trova un tesoro. Tu sei ricco.",
+        "L'audacia ha in sé genio, potere e magia.",
+        "Tutto ciò che puoi immaginare è reale. Immaginalo.",
+        "La vita è un'eco: ciò che invii, torna indietro.",
+        "Fai quello che puoi, con quello che hai, nel posto in cui sei.",
+        "Sii il cambiamento che vuoi vedere nel mondo.",
+        "La felicità non è avere quello che si desidera, ma desiderare quello che si ha.",
+        "Ogni giorno è una nuova opportunità per ricominciare.",
+        "La tua luce interiore guida gli altri nel buio.",
+        "Un sorriso è una curva che raddrizza tutto.",
+        "La gratitudine trasforma ciò che abbiamo in abbastanza.",
+        "Non sognare la tua vita, vivi i tuoi sogni.",
+        "Le cose migliori della vita non sono cose.",
+        "Ascolta il silenzio. Ha molto da dire."
+    ];
+
+    // Logica per leggere il numero dall'URL
+    const params = new URLSearchParams(window.location.search);
+    const n = parseInt(params.get('id'));
+
+    if (n && n > 0 && n <= frasi.length) {
+        document.getElementById('num-display').innerText = "Biglietto #" + n;
+        document.getElementById('fortune-text').innerText = frasi[n - 1];
+    } else {
+        document.getElementById('fortune-text').innerText = "Benvenuto all'Estrazione di Natale Electric SPA!";
+    }
+</script>
+</body>
+</html>
